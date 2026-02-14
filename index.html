@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Nala 🧚🏼‍♂️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-hot: #ff1493;
+            --glass: rgba(255, 255, 255, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #ffecf2;
+            overflow: hidden;
+            color: #fff;
+            touch-action: manipulation;
+        }
+
+        /* BACKGROUND MESH GRADIENT */
+        .bg-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #ff9a9e;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(353,100%,70%,1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(339,100%,80%,1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(339,100%,75%,1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(225,100%,85%,1) 0px, transparent 50%);
+            z-index: -2;
+        }
+
+        #heart-rain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .slide {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 88%;
+            max-width: 400px;
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .img-circle {
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .gallery { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        .polaroid {
+            background: #fff; padding: 5px 5px 15px 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 95px; border-radius: 2px;
+        }
+        .polaroid img { width: 100%; height: 110px; object-fit: cover; }
+
+        .btn-main {
+            margin-top: 20px; padding: 12px 35px; border: none; border-radius: 50px;
+            background: #fff; color: var(--pink-hot); font-weight: bold; cursor: pointer;
+        }
+
+        .btn-yes {
+            padding: 15px 40px; background: #32cd32; color: #fff;
+            border: none; border-radius: 50px; font-weight: bold;
+            cursor: pointer; box-shadow: 0 5px 15px rgba(50,205,50,0.4);
+            margin-top: 15px; font-size: 1.1rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div id="heart-rain"></div>
+
+    <div class="container">
+        <div class="slide active" id="slide1">
+            <img src="https://i.postimg.cc/rFnLWNpj/IMG-20260122-WA0021.jpg" class="img-circle">
+            <h1 style="font-family: 'Dancing Script'; font-size: 2.2rem;">Selamat Valentine <br> Anak Kecil 💖</h1>
+            <button class="btn-main" onclick="nextSlide(2); playMusic();">Klik di sini 💌</button>
+        </div>
+
+        <div class="slide" id="slide2">
+            <div class="gallery">
+                <div class="polaroid" style="transform: rotate(-10deg);"><img src="https://i.postimg.cc/rz8jBMnY/image.jpg"></div>
+                <div class="polaroid" style="transform: translateY(-10px);"><img src="https://i.postimg.cc/w13bSgv8/image.jpg"></div>
+                <div class="polaroid" style="transform: rotate(10deg);"><img src="https://i.postimg.cc/D86gvDDy/image.jpg"></div>
+            </div>
+            <h2 id="typing" style="font-family: 'Dancing Script'; font-size: 1.6rem; min-height: 40px;"></h2>
+            <button class="btn-main" onclick="nextSlide(3)">Lanjut! 🏃‍♂️</button>
+        </div>
+
+        <div class="slide" id="slide3">
+            <p style="font-weight: 600; font-size: 1.2rem;">Sayang aku nggak?</p>
+            <button class="btn-yes" onclick="nextSlide(4)">SAYANG BANGET! 💖</button>
+        </div>
+
+        <div class="slide" id="slide4">
+            <h1 style="font-family: 'Dancing Script'; font-size: 3.5rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.1);">I LOVE YOU ❤️</h1>
+            <p style="font-weight: 600; font-size: 1.1rem; margin-top: 10px;">Nala Sakia Nurmahya</p>
+            <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 5px;">Today, Tomorrow, and Always.</p>
+            <img src="https://media.tenor.com/8m_m9mU-f_8AAAAj/love-cute.gif" width="120" style="margin-top: 20px;">
+        </div>
+    </div>
+
+    <audio id="v-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function nextSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('slide' + n).classList.add('active');
+            if(n === 2) startTyping();
+        }
+
+        function startTyping() {
+            const text = "Nala Princes kecill akuu 💕";
+            const target = document.getElementById('typing');
+            let i = 0; target.innerHTML = "";
+            function type() { if (i < text.length) { target.innerHTML += text.charAt(i); i++; setTimeout(type, 100); } }
+            type();
+        }
+
+        function createHeart() {
+            const container = document.getElementById('heart-rain');
+            const heart = document.createElement('div');
+            heart.innerHTML = ['❤️', '💖', '✨'][Math.floor(Math.random() * 3)];
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-20px';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.transition = '5s linear';
+            container.appendChild(heart);
+            setTimeout(() => { heart.style.transform = `translateY(110vh)`; heart.style.opacity = '0'; }, 100);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 500);
+
+        function playMusic() {
+            const m = document.getElementById('v-music');
+            m.volume = 0.3;
+            m.play().catch(() => {});
+        }
+    </script>
+</body>
+</html>
